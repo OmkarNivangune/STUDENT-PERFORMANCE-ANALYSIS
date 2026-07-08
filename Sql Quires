@@ -1,0 +1,58 @@
+-- Average marks per subject
+SELECT subject, AVG(marks) AS avg_marks
+FROM students
+GROUP BY subject;
+
+-- Total students per class
+SELECT class, COUNT(*) AS total_students
+FROM students
+GROUP BY class;
+
+-- Top 5 performers
+SELECT name, subject, marks
+FROM students
+ORDER BY marks DESC
+LIMIT 5;
+
+-- Grade calculation
+SELECT name, subject, marks,
+CASE
+WHEN marks >= 90 THEN 'A'
+WHEN marks >= 75 THEN 'B'
+WHEN marks >= 60 THEN 'C'
+ELSE 'D'
+END AS grade
+FROM students;
+
+-- Subject-wise highest marks
+SELECT subject, MAX(marks) AS highest_marks
+FROM students
+GROUP BY subject;
+
+-- Students above average
+SELECT name, subject, marks
+FROM students
+WHERE marks > (SELECT AVG(marks) FROM students);
+
+-- Rank students (window function)
+SELECT name, subject, marks,
+RANK() OVER (PARTITION BY subject ORDER BY marks DESC) AS rank_in_subject
+FROM students;
+
+-- Pass vs Fail count
+SELECT
+CASE WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END AS result,
+COUNT(*) AS total
+FROM students
+GROUP BY result;
+
+-- Gender-wise performance
+SELECT gender, AVG(marks) AS avg_marks
+FROM students
+GROUP BY gender;
+
+-- Monthly trend
+SELECT MONTH(exam_date) AS month, AVG(marks) AS avg_marks
+FROM students
+GROUP BY MONTH(exam_date)
+ORDER BY month;
