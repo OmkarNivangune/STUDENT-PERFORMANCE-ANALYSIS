@@ -6,6 +6,7 @@ This project analyzes student academic performance using a Power BI dashboard.
 ## 🛠️ Tools Used
 - Power BI
 - DAX
+- SQL
 
 ## 📈 Key Features
 - KPI tracking (Average Marks, Pass Percentage)
